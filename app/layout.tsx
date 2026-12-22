@@ -7,9 +7,9 @@ import { ThemeProvider } from "./provider";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "John Lim — Platform & Infrastructure Engineer",
+  title: "John Lim — Software Engineer",
   description:
-    "Lim Zi Yang John — platform and infrastructure engineer in Singapore. Kubernetes, Linux, cloud and AI infrastructure.",
+    "Lim Zi Yang John — software engineer in Singapore. Kubernetes, Linux, cloud and AI infrastructure.",
 };
 
 export default function RootLayout({

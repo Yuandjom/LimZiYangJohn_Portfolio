@@ -2,7 +2,7 @@ export const profile = {
   name: "Lim Zi Yang John",
   shortName: "John Lim",
   greeting: "Hi, I'm John.",
-  tagline: "I'm a platform and infrastructure engineer in Singapore.",
+  tagline: "I'm a software engineer in Singapore.",
   // One line under the hero headline.
   role: "I work on Kubernetes, Linux and the infrastructure behind AI workloads at DSO National Laboratories.",
   email: "ziyangjohn@gmail.com",
