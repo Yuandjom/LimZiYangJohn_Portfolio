@@ -1,82 +1,67 @@
-"use client";
-
-import { FaLocationArrow } from "react-icons/fa6";
+import { FiArrowUpRight } from "react-icons/fi";
 
 import { projects } from "@/data";
-import { PinContainer } from "./ui/Pin";
+import Reveal from "./ui/Reveal";
+import Section from "./ui/Section";
 
 const RecentProjects = () => {
   return (
-    <div id="projects" className="py-20">
-      <h1 className="heading">
-        A small selection of{" "}
-        <span className="text-purple">recent projects</span>
-      </h1>
-      <div className="flex flex-wrap items-center justify-center p-4 gap-16 mt-10">
-        {projects.map((item) => (
-          <div
-            className="lg:min-h-[32.5rem] h-[25rem] flex items-center justify-center sm:w-96 w-[80vw]"
-            key={item.id}
-          >
-            <PinContainer
-              title={item.link}
-              href={item.link}
-            >
-              <div className="relative flex items-center justify-center sm:w-96 w-[80vw] overflow-hidden h-[20vh] lg:h-[30vh] mb-10">
-                <div
-                  className="relative w-full h-full overflow-hidden lg:rounded-3xl"
-                  style={{ backgroundColor: "#13162D" }}
-                >
-                  <img src="/bg.png" alt="bgimg" />
-                </div>
+    <Section
+      id="projects"
+      label="Projects"
+      title="A few things I built with teammates."
+    >
+      <div className="grid gap-5 md:grid-cols-2">
+        {projects.map((project, i) => (
+          <Reveal key={project.id} delay={(i % 2) * 0.06}>
+            <article className="card group flex h-full flex-col overflow-hidden">
+              <div className="aspect-[16/9] overflow-hidden border-b border-line bg-white">
                 <img
-                  src={item.img}
-                  alt="cover"
-                  className="z-10 absolute bottom-0"
+                  src={project.img}
+                  alt={`${project.name} preview`}
+                  loading="lazy"
+                  className={`h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.02] ${
+                    project.fit === "contain"
+                      ? "object-contain p-6"
+                      : "object-cover object-top"
+                  }`}
                 />
               </div>
-
-              <h1 className="font-bold lg:text-2xl md:text-xl text-base line-clamp-1">
-                {item.title}
-              </h1>
-
-              <p
-                className="lg:text-xl lg:font-normal font-light text-sm line-clamp-2"
-                style={{
-                  color: "#BEC1DD",
-                  margin: "1vh 0",
-                }}
-              >
-                {item.des}
-              </p>
-
-              <div className="flex items-center justify-between mt-7 mb-3">
-                <div className="flex items-center">
-                  {item.iconLists.map((icon, index) => (
-                    <div
-                      key={index}
-                      className="border border-white/[.2] rounded-full bg-black lg:w-10 lg:h-10 w-8 h-8 flex justify-center items-center"
-                      style={{
-                        transform: `translateX(-${5 * index + 2}px)`,
-                      }}
-                    >
-                      <img src={icon} alt="icon5" className="p-2" />
-                    </div>
+              <div className="flex flex-1 flex-col p-6 md:p-7">
+                <p className="label">{project.kind}</p>
+                <h3 className="mt-1 text-[22px] font-semibold tracking-[-0.02em]">
+                  {project.name}
+                </h3>
+                <p className="mt-3 text-[15px] leading-[1.6] text-muted">
+                  {project.des}
+                </p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {project.stack.map((tech) => (
+                    <li key={tech} className="tag">
+                      {tech}
+                    </li>
                   ))}
-                </div>
-
-                <div className="flex justify-center items-center">
-                  <p className="flex lg:text-xl md:text-xs text-sm text-purple">
-                    Check Live Site
-                  </p>
-                  <FaLocationArrow className="ms-3" color="#CBACF9" />
+                </ul>
+                <div className="mt-auto pt-6">
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link"
+                  >
+                    {project.link.includes("github.com")
+                      ? "View on GitHub"
+                      : "Visit live site"}
+                    <span className="sr-only"> for {project.name}</span>
+                    <FiArrowUpRight aria-hidden="true" />
+                  </a>
                 </div>
               </div>
-            </PinContainer>
-          </div>
+            </article>
+          </Reveal>
         ))}
       </div>
-    </div>
+    </Section>
   );
 };
 

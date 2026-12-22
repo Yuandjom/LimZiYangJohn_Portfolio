@@ -1,78 +1,123 @@
-import React from "react";
+import { FiArrowUpRight } from "react-icons/fi";
 
-import { workExperience } from "@/data";
-import { Button } from "./ui/MovingBorders";
-import { companies, testimonials } from "@/data";
+import { currentRole, highlight, workExperience } from "@/data";
+import Reveal from "./ui/Reveal";
+import Section from "./ui/Section";
+
+// Company logo, or the company's initial when there is no logo file.
+const Logo = ({ src, name }: { src?: string; name: string }) => (
+  <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-line bg-white p-1.5">
+    {src ? (
+      <img
+        src={src}
+        alt=""
+        loading="lazy"
+        className="h-full w-full object-contain"
+      />
+    ) : (
+      <span aria-hidden="true" className="text-[18px] font-semibold text-slate-500">
+        {name.charAt(0)}
+      </span>
+    )}
+  </div>
+);
 
 const Experience = () => {
   return (
-    <div id="workexperiences" className="py-20 w-full">
-      <h1 className="heading">
-        My <span className="text-purple">work experiences</span>
-      </h1>
-        {/* <div className="flex flex-wrap items-center justify-center gap-4 md:gap-16 max-lg:mt-10">
-          {companies.map((company) => (
-            <React.Fragment key={company.id}>
-              <div className="flex md:max-w-60 max-w-32 gap-2">
-                <img
-                  src={company.img}
-                  alt={company.name}
-                  className="md:w-10 w-5"
-                />
-                <img
-                  src={company.nameImg}
-                  alt={company.name}
-                  width={company.id === 4 || company.id === 5 ? 100 : 150}
-                  className="md:w-24 w-20"
-                />
-              </div>
-            </React.Fragment>
-          ))}
-        </div> */}
-      <div className="w-full mt-12 grid lg:grid-cols-4 grid-cols-1 gap-10">
-        {workExperience.map((card) => (
-          <Button
-            key={card.id}
-            //   random duration will be fun , I think , may be not
-            duration={Math.floor(Math.random() * 10000) + 10000}
-            borderRadius="1.75rem"
-            style={{
-              //   add these two
-              //   you can generate the color from here https://cssgradient.io/
-              background: "rgb(4,7,29)",
-              backgroundColor:
-                "linear-gradient(90deg, rgba(4,7,29,1) 0%, rgba(12,14,35,1) 100%)",
-              // add this border radius to make it more rounded so that the moving border is more realistic
-              borderRadius: `calc(1.75rem* 0.96)`,
-            }}
-            // remove bg-white dark:bg-slate-900
-            className="flex-1 text-black dark:text-white border-neutral-200 dark:border-slate-800"
-          >
-            <div className="flex lg:flex-row flex-col lg:items-center p-3 py-6 md:p-5 lg:p-10 gap-2">
-              <img
-                src={card.thumbnail}
-                alt={card.thumbnail}
-                className="lg:w-32 md:w-20 w-16"
-              />
-              <div className="lg:ms-5">
-                <h1 className="text-start text-xl md:text-2xl font-bold">
-                  {card.title}
-                </h1>
-                <p className="text-start text-white-100 mt-3 font-semibold">
-                  {card.desc1}
+    <Section
+      id="experience"
+      label="Experience"
+      title="Where I've worked so far."
+    >
+      {/* Current role */}
+      <Reveal>
+        <article className="card overflow-hidden shadow-sm">
+          <div className="p-7 md:p-10">
+            <div className="flex items-start justify-between gap-6">
+              <div>
+                <p className="text-[14px] font-medium text-accent">
+                  {currentRole.period}
                 </p>
-                <p className="text-start text-white-100 mt-3 font-semibold">
-                  {card.desc2}
+                <h3 className="mt-3 text-[26px] font-semibold leading-[1.15] tracking-[-0.02em] md:text-[30px]">
+                  {currentRole.title}
+                </h3>
+                <p className="mt-2 text-[17px] font-medium">
+                  {currentRole.company}
                 </p>
-                <p className="text-start text-white-100 mt-3 font-semibold">
-                  {card.desc3}
+                <p className="mt-1 text-[15px] text-muted">
+                  {[currentRole.team, currentRole.location]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </p>
               </div>
+              <Logo src={currentRole.thumbnail} name={currentRole.company} />
             </div>
-          </Button>
-        ))}
-      </div>
-    </div>
+
+            {currentRole.points.length > 0 && (
+              <ul className="mt-8 max-w-3xl space-y-3 text-[16px] leading-[1.6] text-muted">
+                {currentRole.points.map((point) => (
+                  <li key={point} className="flex gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                    />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          {/* Highlight */}
+          <div className="border-t border-line bg-accent-soft p-7 md:p-10">
+            <p className="text-[14px] font-medium text-accent">
+              Highlight
+            </p>
+            <h4 className="mt-2 text-[20px] font-semibold tracking-[-0.01em]">
+              {highlight.title}
+            </h4>
+            <p className="mt-2 max-w-3xl text-[16px] leading-[1.6] text-muted">
+              {highlight.body}
+            </p>
+            <a
+              href={highlight.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link mt-4"
+            >
+              {highlight.linkLabel}
+              <FiArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+        </article>
+      </Reveal>
+
+      {/* Internships */}
+      <Reveal className="mt-12">
+        <h3 className="label">Internships · {workExperience.length}</h3>
+        <ul className="mt-4 border-t border-line">
+          {workExperience.map((job) => (
+            <li
+              key={job.id}
+              className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 gap-y-1 border-b border-line py-5 md:grid-cols-[170px_minmax(0,1fr)_auto]"
+            >
+              <p className="col-span-2 text-[14px] text-muted md:col-span-1">
+                {job.period || "—"}
+              </p>
+              <div className="order-last md:order-none">
+                <h4 className="text-[17px] font-medium leading-[1.3]">
+                  {job.title}
+                </h4>
+                <p className="mt-0.5 text-[15px] leading-[1.5] text-muted">
+                  {[job.company, job.team].filter(Boolean).join(" · ")}
+                </p>
+              </div>
+              <Logo src={job.thumbnail} name={job.company} />
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+    </Section>
   );
 };
 

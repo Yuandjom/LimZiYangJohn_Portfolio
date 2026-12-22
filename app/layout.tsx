@@ -4,11 +4,12 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./provider";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
-  title: "Lim Zi Yang John's Portfolio",
-  description: "Welcome to John's Portfolio!",
+  title: "John Lim — Platform & Infrastructure Engineer",
+  description:
+    "Lim Zi Yang John — platform and infrastructure engineer in Singapore. Kubernetes, Linux, cloud and AI infrastructure.",
 };
 
 export default function RootLayout({
@@ -21,15 +22,8 @@ export default function RootLayout({
       <head>
         <link rel="icon" href="/JOHNLIM.png" sizes="any" />
       </head>
-      <body className={inter.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
+      <body className={inter.variable}>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

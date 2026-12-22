@@ -1,33 +1,48 @@
-"use client";
-
-import React from "react";
-
-import { companies, testimonials } from "@/data";
-import { InfiniteMovingCards } from "./ui/InfiniteCards";
+import { testimonials } from "@/data";
+import Reveal from "./ui/Reveal";
+import Section from "./ui/Section";
 
 const Clients = () => {
   return (
-    <section id="testimonials" className="py-20">
-      <h1 className="heading">
-        Work
-        <span className="text-purple"> Testimontials</span>
-      </h1>
-
-      <div className="flex flex-col items-center max-lg:mt-10">
-        <div
-          // remove bg-white dark:bg-black dark:bg-grid-white/[0.05], h-[40rem] to 30rem , md:h-[30rem] are for the responsive design
-          className="h-[50vh] md:h-[30rem] rounded-md flex flex-col antialiased  items-center justify-center relative overflow-hidden"
-        >
-          <InfiniteMovingCards
-            items={testimonials}
-            direction="right"
-            speed="slow"
-          />
-        </div>
-
-
+    <Section
+      id="testimonials"
+      label="Kind words"
+      title="From people I've worked with."
+    >
+      <div className="grid gap-5 md:grid-cols-2">
+        {testimonials.map((item, i) => (
+          <Reveal key={item.name} delay={i * 0.06}>
+            <figure className="card flex h-full flex-col p-6 md:p-8">
+              <blockquote className="border-l-2 border-accent pl-5 text-[17px] leading-[1.65] text-ink">
+                {item.quote}
+              </blockquote>
+              <figcaption className="mt-auto flex items-center gap-4 pt-8">
+                {item.img ? (
+                  <img
+                    src={item.img}
+                    alt=""
+                    width={44}
+                    height={44}
+                    className="h-11 w-11 rounded-full object-cover"
+                  />
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="flex h-11 w-11 items-center justify-center rounded-full bg-panel text-[15px] font-semibold text-muted"
+                  >
+                    {item.name.charAt(0)}
+                  </span>
+                )}
+                <div>
+                  <p className="text-[15px] font-medium">{item.name}</p>
+                  <p className="text-[14px] text-muted">{item.title}</p>
+                </div>
+              </figcaption>
+            </figure>
+          </Reveal>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 };
 
