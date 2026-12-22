@@ -1,18 +1,27 @@
 "use client";
 
-import * as Sentry from "@sentry/nextjs";
-import Error from "next/error";
-import { useEffect } from "react";
-
-export default function GlobalError({ error }) {
-  useEffect(() => {
-    Sentry.captureException(error);
-  }, [error]);
-
+export default function GlobalError({ reset }) {
   return (
-    <html>
-      <body>
-        <Error />
+    <html lang="en">
+      <body
+        style={{
+          fontFamily: "system-ui, sans-serif",
+          display: "grid",
+          placeItems: "center",
+          minHeight: "100vh",
+          margin: 0,
+        }}
+      >
+        <div style={{ textAlign: "center", padding: 24 }}>
+          <h1 style={{ fontSize: 24 }}>Something went wrong.</h1>
+          <button
+            type="button"
+            onClick={() => reset()}
+            style={{ marginTop: 16, padding: "10px 18px", cursor: "pointer" }}
+          >
+            Try again
+          </button>
+        </div>
       </body>
     </html>
   );

@@ -29,7 +29,7 @@ const Nav = () => {
         </ul>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <a href="#contact" className="btn-solid !px-4 !py-2 !text-[14px]">
+          <a href="#contact" className="btn-solid px-4! py-2! text-[14px]!">
             Contact
           </a>
         </div>

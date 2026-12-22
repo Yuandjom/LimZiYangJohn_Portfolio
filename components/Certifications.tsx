@@ -2,11 +2,11 @@ import { FaAws, FaShieldAlt } from "react-icons/fa";
 import {
   SiCncf,
   SiKubernetes,
-  SiMicrosoftazure,
   SiNutanix,
   SiNvidia,
   SiRedhat,
 } from "react-icons/si";
+import { VscAzure } from "react-icons/vsc";
 
 import { certifications } from "@/data";
 import Reveal from "./ui/Reveal";
@@ -16,7 +16,7 @@ const icons: Record<string, React.ReactNode> = {
   redhat: <SiRedhat />,
   kubernetes: <SiKubernetes />,
   aws: <FaAws />,
-  azure: <SiMicrosoftazure />,
+  azure: <VscAzure />,
   security: <FaShieldAlt />,
   cncf: <SiCncf />,
   nvidia: <SiNvidia />,
